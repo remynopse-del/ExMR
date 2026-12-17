@@ -38,14 +38,13 @@ def main():
     ap.add_argument("--output", required=True)
     ap.add_argument("--view", choices=["global", "incam"], default="global")
     ap.add_argument("--fps", type=float, default=None)
-    ap.add_argument("--seconds-per-turn", type=float, default=12.0)
     ap.add_argument("--width", type=int, default=720)
     ap.add_argument("--height", type=int, default=720)
     ap.add_argument("--elevation", type=float, default=12.0)
     ap.add_argument("--stride", type=int, default=1)
     args = ap.parse_args()
-    if args.seconds_per_turn <= 0 or args.stride < 1:
-        ap.error("seconds-per-turn must be positive and stride must be >= 1")
+    if args.stride < 1:
+        ap.error("stride must be >= 1")
     data = torch.load(args.results, map_location="cpu", weights_only=False)
     params = data["smplx_global" if args.view == "global" else "smplx_incam"]
     fps = float(args.fps or data.get("fps", 30.0))
@@ -92,6 +91,7 @@ def main():
                 if mesh_node is not None:
                     scene.remove_node(mesh_node)
                 mesh_node = scene.add(mesh, pose=np.eye(4))
+                # Complete exactly one 360-degree orbit across the rendered clip duration.
                 angle = 2.0 * np.pi * out_i / max(total, 1)
                 pos = center + np.array([radius*np.cos(angle),
                     radius*np.tan(np.deg2rad(args.elevation)), radius*np.sin(angle)])
