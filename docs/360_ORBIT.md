@@ -15,7 +15,7 @@ python tools/render_360_orbit.py \
 ```
 
 The renderer defaults to world-frame motion and makes one complete camera orbit over
-12 seconds. Change --seconds-per-turn to alter orbit speed. Use --view incam to orbit
+one complete 360-degree turn over the duration of the rendered clip. Use --view incam to orbit
 around the camera-frame reconstruction.
 
 ## Dependencies and limitations
